@@ -1,0 +1,14 @@
+# Local rollback artifact (contains user-level skill copies) — not for distribution
+backup-user-skills-*.zip
+
+# Eval runner doc-lists and run records are environment-specific (absolute paths,
+# local measurement logs) — not for distribution. The portable scenarios + rubric ARE shipped.
+plugins/delivery-loop/skills/layered-delivery-loop/eval/runner-v1.md
+plugins/delivery-loop/skills/layered-delivery-loop/eval/runner-v2.md
+plugins/delivery-loop/skills/layered-delivery-loop/eval/runs/
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

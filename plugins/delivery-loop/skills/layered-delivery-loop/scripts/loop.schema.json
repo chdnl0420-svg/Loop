@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.claude/layered-delivery-loop/loop.schema.json",
+  "title": "Layered Delivery Loop v2 State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "workflow",
+    "objective",
+    "status",
+    "layers",
+    "validators",
+    "qualityGates",
+    "protectedBoundaries",
+    "limits"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "workflow": {
+      "const": "layered-delivery-loop"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["PASS", "FAIL", "BLOCKED", "IN_PROGRESS"]
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "evidence", "outputs"],
+        "properties": {
+          "name": {
+            "enum": [
+              "layer-loop-manifest",
+              "layer-source-artifact-inventory",
+              "layer-product-scope",
+              "layer-user-flow",
+              "layer-technical-design",
+              "layer-data-domain",
+              "layer-screen-design-system",
+              "layer-interface-contract",
+              "layer-task-breakdown",
+              "layer-traceability-audit",
+              "layer-feature-scenario",
+              "layer-tdd-plan",
+              "layer-coding-standards",
+              "layer-worktree-isolation",
+              "layer-code-implementation",
+              "layer-quality-gate",
+              "layer-metric-gate",
+              "layer-judgment-gate",
+              "layer-independent-review",
+              "layer-pr-operations",
+              "layer-completion-audit",
+              "layer-evidence-report"
+            ]
+          },
+          "status": {
+            "enum": ["PASS", "FAIL", "BLOCKED", "PENDING"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "outputs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "humanEscalation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validators": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/validatorResult"
+      },
+      "required": [
+        "loop-manifest",
+        "product-scope",
+        "tdd-plan",
+        "quality-gate",
+        "completion-audit",
+        "evidence-report"
+      ]
+    },
+    "qualityGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commands", "secretScan", "ownership", "prStatus"],
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "command", "status", "evidence"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "command": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"] },
+              "evidence": { "type": "string" }
+            }
+          }
+        },
+        "secretScan": {
+          "$ref": "#/$defs/validatorResult"
+        },
+        "ownership": {
+          "$ref": "#/$defs/validatorResult"
+        },
+        "prStatus": {
+          "$ref": "#/$defs/validatorResult"
+        }
+      }
+    },
+    "protectedBoundaries": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/validatorResult"
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "validatorResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "evidence"],
+      "properties": {
+        "status": {
+          "enum": ["PASS", "FAIL", "BLOCKED", "DEGRADED", "NOT_RUN"]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

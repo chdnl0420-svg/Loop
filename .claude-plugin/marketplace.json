@@ -1,0 +1,21 @@
+{
+  "name": "delivery-loop",
+  "owner": {
+    "name": "chdnl0420-svg",
+    "url": "https://github.com/chdnl0420-svg/Loop"
+  },
+  "metadata": {
+    "description": "Layered Delivery Loop - quality-first layered software delivery workflow plugin marketplace (22 layers, 3 gates, evidence-based promotion)",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "delivery-loop",
+      "source": "./plugins/delivery-loop",
+      "description": "layered-delivery-loop orchestrator + 22 layer skills. Loop manifest, product scope, user flow, technical design, data/domain, screen/design system, interface contract, task breakdown, traceability audit, one-feature-one-scenario, TDD plan, coding standards, worktree isolation, implementation, quality/metric/judgment gates, independent review, PR operations, completion audit, evidence report. Portable runtime guard scripts (Runner/Guard/Validator) included.",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": ["loop-engineering", "layered-delivery", "quality-gates", "tdd", "evidence", "workflow", "korean"]
+    }
+  ]
+}

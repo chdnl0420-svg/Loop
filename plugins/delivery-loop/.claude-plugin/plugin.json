@@ -1,0 +1,13 @@
+{
+  "name": "delivery-loop",
+  "version": "1.0.0",
+  "description": "Quality-first layered software delivery loop. Invoke /delivery-loop:layered-delivery-loop to run work layer by layer (22 layers) where each layer must PASS its mandatory/measurable/judgment gates with evidence before promotion. Layer skills are DO-NOT-AUTO-TRIGGER and invoked only by the orchestrator. Includes a portable PowerShell runtime (Runner/Guard/Validator, loop.json schema) and a frozen eval suite with baseline records.",
+  "author": {
+    "name": "chdnl0420-svg",
+    "url": "https://github.com/chdnl0420-svg/Loop"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/chdnl0420-svg/Loop",
+  "repository": "https://github.com/chdnl0420-svg/Loop",
+  "keywords": ["loop-engineering", "layered-delivery", "quality-gates", "tdd", "evidence", "workflow", "korean"]
+}
